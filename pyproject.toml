@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "obsgs-loc"
+version = "0.1.0"
+license = "MIT"
+license-files = ["LICENSE"]
+description = "Visual localization with observation-supported landmarks in a 3D Gaussian scene"
+readme = "README.md"
+authors = [
+  { name = "Zhaopeng Ma" },
+  { name = "Yaning Zhang" },
+  { name = "Wanlong Yu" },
+  { name = "Yufan Zhang" },
+  { name = "Pu Wang" },
+  { name = "Jungang Yang" },
+  { name = "Longguang Wang" },
+  { name = "Yingqian Wang" },
+]
+requires-python = ">=3.10"
+dependencies = [
+  "torch==2.7.1", "torchvision==0.22.1", "numpy==2.2.6", "scipy==1.15.3",
+  "Pillow>=10", "pycolmap==3.13.0", "poselib==2.0.5", "plyfile>=1.0", "tqdm>=4.60",
+  "gsplat @ git+https://github.com/nerfstudio-project/gsplat.git@1658242f17db550b333d37b5d4760da4b31c0b0a",
+  "lightglue @ git+https://github.com/cvg/LightGlue.git@eb42fee2d71449efb0aa5c10549752b5d75384d8"
+]
+
+[project.urls]
+Homepage = "https://github.com/zhpma/ObsGS-Loc"
+Repository = "https://github.com/zhpma/ObsGS-Loc"
+Paper = "https://arxiv.org/abs/2612.19778"
+
+[project.scripts]
+obsloc = "obsgs_loc.cli:main"
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[tool.setuptools.packages.find]
+include = ["obsgs_loc", "obsgs_loc.*"]
+namespaces = false

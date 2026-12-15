@@ -1,0 +1,16 @@
+name: obsloc
+channels:
+  - nvidia/label/cuda-12.6.2
+  - nvidia
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pip
+  - git
+  - ninja
+  - cmake
+  - cuda-toolkit=12.6.2
+  - gcc_linux-64=11
+  - gxx_linux-64=11
+  - setuptools>=77
+  - wheel

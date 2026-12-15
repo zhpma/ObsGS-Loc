@@ -1,0 +1,1 @@
+"""RGB Gaussian scene training."""
